@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Darbo skelbimų žemėlapis – LT demo</title>
+  <meta name="description" content="Interaktyvus Lietuvos darbo skelbimų žemėlapis (demo)."/>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+  <link rel="stylesheet" href="assets/styles.css"/>
+  <meta property="og:title" content="Darbo skelbimų žemėlapis – LT demo"/>
+  <meta property="og:description" content="Matykite darbo pasiūlymus žemėlapyje. Filtruokite pagal miestą, darbo tipą ir nuotolinį režimą."/>
+  <meta property="og:type" content="website"/>
+</head>
+<body>
+  <header class="header">
+    <img src="assets/logo.svg" alt="Logo"/>
+    <h1>Darbo skelbimų žemėlapis (demo)</h1>
+  </header>
+  <main class="container">
+    <aside class="sidebar">
+      <div class="section">
+        <label class="label" for="q">Paieška pagal raktinį žodį</label>
+        <input id="q" class="input" type="search" placeholder="pvz., react, logistika, buhalterija"/>
+      </div>
+      <div class="section row">
+        <div style="flex:1;">
+          <label class="label" for="city">Miestas</label>
+          <select id="city" class="input"></select>
+        </div>
+        <div style="flex:1;">
+          <label class="label" for="remote">Darbo režimas</label>
+          <select id="remote" class="input">
+            <option value="">Visi</option>
+            <option value="on-site">Vietoje</option>
+            <option value="remote">Nuotolinis</option>
+            <option value="hybrid">Hibridinis</option>
+          </select>
+        </div>
+      </div>
+      <div class="section">
+        <label class="label" for="type">Darbo tipas</label>
+        <select id="type" class="input">
+          <option value="">Visi</option>
+          <option value="full-time">Pilnas etatas</option>
+          <option value="shift">Pamaininis</option>
+          <option value="contract">Terminuota sutartis</option>
+          <option value="internship">Praktika</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <div class="label">Rasta <span id="count">0</span> skelbimų</div>
+        <div id="list"></div>
+      </div>
+
+      <div class="footer">
+        <p>Šis puslapis yra <strong>demo</strong> su sintetiniais duomenimis. Norint naudoti realius skelbimus iš trečiųjų šalių (pvz., cvbankas.lt), būtina laikytis jų naudojimo sąlygų ir gauti leidimus.</p>
+      </div>
+    </aside>
+    <section class="content">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
